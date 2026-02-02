@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Me Valentine 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    width: 90%;
+    max-width: 350px;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    position: relative;
+  }
+
+  img {
+    width: 180px;
+    margin-bottom: 15px;
+  }
+
+  h2 {
+    margin: 10px 0 20px;
+    color: #333;
+  }
+
+  .buttons {
+    position: relative;
+    height: 120px;
+  }
+
+  button {
+    position: absolute;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 26px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+    left: 20%;
+    bottom: 10px;
+  }
+
+  #no {
+    background: #ddd;
+    color: #333;
+    right: 20%;
+    bottom: 10px;
+  }
+
+  /* Final screen */
+  .final {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .final img {
+    width: 200px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="main">
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="cute bear">
+
+  <h2>Do you love me? 💕</h2>
+
+  <div class="buttons">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+</div>
+
+<div class="card final" id="final">
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="love gif">
+  <h2>💌 You're stuck with me forever 💖</h2>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const main = document.getElementById("main");
+  const final = document.getElementById("final");
+
+  function moveNoButton() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 120);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  noBtn.addEventListener("click", moveNoButton);
+  noBtn.addEventListener("touchstart", moveNoButton);
+
+  yesBtn.addEventListener("click", () => {
+    main.style.display = "none";
+    final.style.display = "flex";
+  });
+</script>
+
+</body>
+</html>
